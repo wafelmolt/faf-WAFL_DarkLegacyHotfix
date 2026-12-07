@@ -1,6 +1,6 @@
 # Changelog — [WAFL] DarkLegacy Hotfix
 
-Historique repris du suivi interne. Archives non validées : `-SNAPSHOT.aaaammjj+SHA`.
+Historique repris du suivi interne. Depuis le 07/12/2026 : calver `AAAA.MM.Iterateur` (2026.12.1 = ex-v6, uid interne `v6` inchangé). Archives non validées : `-SNAPSHOT.aaaammjj+SHA`.
 
 Correctifs temporaires pour Dark Legacy, en attendant les corrections de DarkSide. Dossier `WAFL_DarkLegacyHotfix/`, uid = préfixe fixe `8fc481b4-be0f-wafl-9d13-1d7313035d` + `vN`. Chargé après toute la chaîne WAFL, DarkLegacy, LegacyACU et **DarkLegacyUnits** (uid DLU = `DLU-fG8T6jW-m8DBe9b-DarkLegacyU` + N, sans « v », ligne dédiée dans wafl_order.py).
 

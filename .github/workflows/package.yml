@@ -1,6 +1,6 @@
 # [WAFL] DarkLegacy Hotfix - vérifie et empaquette le mod.
-# Archive : WAFL_DarkLegacyHotfix_v<VERSION>-SNAPSHOT.aaaammjj+SHA (branches, PR)
-#           WAFL_DarkLegacyHotfix_v<VERSION> (tag : publiée en Release)
+# Archive : WAFL_DarkLegacyHotfix_<VERSION>-SNAPSHOT.aaaammjj+SHA (branches, PR)
+#           WAFL_DarkLegacyHotfix_<VERSION> (tag AAAA.MM.I : publiée en Release)
 name: package
 
 on:
@@ -24,12 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cohérence version, uid et auteur
+      - name: Cohérence VERSION (calver), uid et auteur
         run: |
           N=$(tr -d '[:space:]' < VERSION)
-          grep -q "version = $N\$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "VERSION ($N) != version de mod_info.lua"; exit 1; }
-          grep -q "v$N\"\$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid ne finit pas par v$N"; exit 1; }
+          [[ "$N" =~ ^[0-9]{4}\.(0[1-9]|1[0-2])\.[0-9]+$ ]] || { echo "VERSION ($N) n'est pas AAAA.MM.Iterateur"; exit 1; }
           grep -q 'author = "Wafèlmolt"' mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "auteur != Wafèlmolt"; exit 1; }
+          grep -Eq '^uid = ".*v[0-9]+"$' mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid ne finit pas par vN"; exit 1; }
 
       - name: Nom de l'archive
         id: name
@@ -42,7 +42,7 @@ jobs:
             if [ "${{ github.event_name }}" = "pull_request" ]; then SHA=$(git rev-parse --short "${{ github.event.pull_request.head.sha }}"); fi
             SUFFIX="-SNAPSHOT.$(date -u +%Y%m%d)+$SHA"
           fi
-          echo "pkg=WAFL_DarkLegacyHotfix_v$N$SUFFIX" >> "$GITHUB_OUTPUT"
+          echo "pkg=WAFL_DarkLegacyHotfix_$N$SUFFIX" >> "$GITHUB_OUTPUT"
 
       - name: Assemblage
         run: |
