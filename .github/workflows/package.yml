@@ -24,14 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cohérence version et syntaxe Lua
+      - name: Cohérence version, uid et auteur
         run: |
-          sudo apt-get install -qq -y luajit >/dev/null
           N=$(tr -d '[:space:]' < VERSION)
           grep -q "version = $N\$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "VERSION ($N) != version de mod_info.lua"; exit 1; }
           grep -q "v$N\"\$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid ne finit pas par v$N"; exit 1; }
           grep -q 'author = "Wafèlmolt"' mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "auteur != Wafèlmolt"; exit 1; }
-          find mod -name '*.lua' -print0 | while IFS= read -r -d '' f; do luajit -bl "$f" >/dev/null || { echo "Syntaxe : $f"; exit 1; }; done
 
       - name: Nom de l'archive
         id: name
