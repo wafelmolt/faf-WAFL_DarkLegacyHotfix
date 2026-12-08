@@ -63,3 +63,6 @@ Correctifs temporaires pour Dark Legacy, en attendant les corrections de DarkSid
 - Garde : bouton Recovery LegacyACU, diagnostic constructions.
 - Nouveau : SMD/ADM lents. DLU hook system/Blueprints.lua force Economy.BuildRate=50 sur toute DEFENSE. On lit le BuildRate d'origine des DEFENSE+(SILO|ANTIMISSILE) avant la chaîne ModBlueprints, puis on le restaure après s'il vaut 50. Tourelles (sans SILO) inchangées. Log : `[WAFL Hotfix] BuildRate silos DEFENSE restaure (SMD/ADM) : N -> id=taux ...` (attendu N>0). Non testé en jeu : vérifier le temps de construction d'un missile SMD (~4 min attendu).
 - Limite : si un mod place après DLU un BuildRate=50 légitime sur un silo, il est annulé (peu probable).
+
+## Non publié
+- CI : vérifie que tous les `.lua` du mod se chargent sous Lua 5.0 (version du moteur de FA, compilée depuis lua/lua tag v5.0) avec `tools/check_lua50.sh`.
