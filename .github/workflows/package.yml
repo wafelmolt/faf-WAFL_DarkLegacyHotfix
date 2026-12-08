@@ -34,6 +34,15 @@ jobs:
           grep -Eq "^uid = \".*v$Y-$M-$I\"$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid != ...v$Y-$M-$I"; exit 1; }
           grep -Eq "^version = $V$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "version != $V"; exit 1; }
 
+      - name: Cache Lua 5.0 (version du moteur FA)
+        uses: actions/cache@v4
+        with:
+          path: .cache/lua50
+          key: lua50-${{ runner.os }}-v1
+
+      - name: Chargement du mod sous Lua 5.0 (celui du jeu)
+        run: tools/check_lua50.sh
+
       - name: Nom de l'archive
         id: name
         run: |
