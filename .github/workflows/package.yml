@@ -1,0 +1,68 @@
+# [WAFL] DarkLegacy Hotfix - vérifie et empaquette le mod.
+# Archive : WAFL_DarkLegacyHotfix_<VERSION>-SNAPSHOT.aaaammjj+SHA (branches, PR)
+#           WAFL_DarkLegacyHotfix_<VERSION> (tag AAAA.MM.I : publiée en Release)
+name: package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*", "[0-9]*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: package-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cohérence VERSION (calver), uid, version et auteur
+        run: |
+          N=$(tr -d '[:space:]' < VERSION)
+          [[ "$N" =~ ^[0-9]{4}\.(0[1-9]|1[0-2])\.[0-9]+$ ]] || { echo "VERSION ($N) n'est pas AAAA.MM.Iterateur"; exit 1; }
+          grep -q 'author = "Wafèlmolt"' mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "auteur != Wafèlmolt"; exit 1; }
+          Y=${N%%.*}; R=${N#*.}; M=${R%%.*}; I=${R#*.}
+          V="$Y.$((10#$M))"
+          grep -Eq "^uid = \".*v$Y-$M-$I\"$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid != ...v$Y-$M-$I"; exit 1; }
+          grep -Eq "^version = $V$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "version != $V"; exit 1; }
+
+      - name: Nom de l'archive
+        id: name
+        run: |
+          N=$(tr -d '[:space:]' < VERSION)
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            SUFFIX=""
+          else
+            SHA=$(git rev-parse --short HEAD)
+            if [ "${{ github.event_name }}" = "pull_request" ]; then SHA=$(git rev-parse --short "${{ github.event.pull_request.head.sha }}"); fi
+            SUFFIX="-SNAPSHOT.$(date -u +%Y%m%d)+$SHA"
+          fi
+          echo "pkg=WAFL_DarkLegacyHotfix_$N$SUFFIX" >> "$GITHUB_OUTPUT"
+
+      - name: Assemblage
+        run: |
+          P="dist/${{ steps.name.outputs.pkg }}"
+          mkdir -p "$P"
+          cp -r mod/WAFL_DarkLegacyHotfix "$P/"
+          cp README.md "$P/LISEZMOI.md"
+          (cd dist && zip -qr "${{ steps.name.outputs.pkg }}.zip" "${{ steps.name.outputs.pkg }}")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.pkg }}
+          path: dist/${{ steps.name.outputs.pkg }}/
+          retention-days: 30
+
+      - name: Release (tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ steps.name.outputs.pkg }}.zip
