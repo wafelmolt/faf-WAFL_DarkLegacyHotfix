@@ -1,7 +1,7 @@
 # [WAFL] DarkLegacy Hotfix
 
 Correctifs temporaires pour Dark Legacy (DarkSide), en attendant les corrections officielles.
-Mod `WAFL_DarkLegacyHotfix`, signé Wafèlmolt. Version courante : fichier `VERSION` en calver `AAAA.MM.Iterateur` (`2026.12.1`, non validée en jeu). Le `version`/uid `vN` de `mod_info.lua` (6) reste un numéro interne : l'uid doit finir par `vN` pour l'ordre de chargement WAFL.
+Mod `WAFL_DarkLegacyHotfix`, signé Wafèlmolt. Version courante : fichier `VERSION` en calver `AAAA.MM.Iterateur` (`2026.12.1`, non validée en jeu). `mod_info.lua` est aligné : uid = préfixe fixe + `v2026-12-1`, `version = 2026.1201` (nombre exigé par FAF : AAAA.MM puis itérateur sur 2 chiffres).
 Historique : `CHANGELOG.md`.
 
 ## Contenu
@@ -15,7 +15,7 @@ Historique : `CHANGELOG.md`.
 
 ## Ordre de chargement
 Le bloc `before`/`after` de `mod_info.lua` est généré par `WAFL_Pack/tools/wafl_order.py` : ne pas l'éditer à la main.
-uid = préfixe fixe + `v<version>`. Le Hotfix se charge après toute la chaîne WAFL, DarkLegacy, LegacyACU et DarkLegacyUnits.
+Le Hotfix est le dernier de la chaîne : aucun autre mod ne cite son uid. `wafl_order.py` gère ce mod en CalVer. Le Hotfix se charge après toute la chaîne WAFL, DarkLegacy, LegacyACU et DarkLegacyUnits.
 
 ## Archives
 La CI (`.github/workflows/package.yml`) produit `WAFL_DarkLegacyHotfix_<VERSION>-SNAPSHOT.aaaammjj+SHA` sur branches et PR,

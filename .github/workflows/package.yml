@@ -24,12 +24,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cohérence VERSION (calver), uid et auteur
+      - name: Cohérence VERSION (calver), uid, version et auteur
         run: |
           N=$(tr -d '[:space:]' < VERSION)
           [[ "$N" =~ ^[0-9]{4}\.(0[1-9]|1[0-2])\.[0-9]+$ ]] || { echo "VERSION ($N) n'est pas AAAA.MM.Iterateur"; exit 1; }
           grep -q 'author = "Wafèlmolt"' mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "auteur != Wafèlmolt"; exit 1; }
-          grep -Eq '^uid = ".*v[0-9]+"$' mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid ne finit pas par vN"; exit 1; }
+          Y=${N%%.*}; R=${N#*.}; M=${R%%.*}; I=${R#*.}
+          V="$Y.$M$(printf '%02d' "$I")"
+          grep -Eq "^uid = \".*v$Y-$M-$I\"$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "uid != ...v$Y-$M-$I"; exit 1; }
+          grep -Eq "^version = $V$" mod/WAFL_DarkLegacyHotfix/mod_info.lua || { echo "version != $V"; exit 1; }
 
       - name: Nom de l'archive
         id: name
