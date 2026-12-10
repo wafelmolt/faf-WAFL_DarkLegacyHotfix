@@ -21,3 +21,6 @@ Le Hotfix est le dernier de la chaîne : aucun autre mod ne cite son uid. `wafl_
 La CI (`.github/workflows/package.yml`) produit `WAFL_DarkLegacyHotfix_<VERSION>-SNAPSHOT.aaaammjj+SHA` sur branches et PR,
 `WAFL_DarkLegacyHotfix_<VERSION>` sur un tag (`2026.12.1`, sans `v`).
 Tant qu'une version n'est pas validée en jeu, on ne l'incrémente pas : nouvelle SNAPSHOT du même numéro.
+
+## License
+MIT, see `LICENSE`. Copyright (c) 2026 Wafèlmolt. This repository ships hooks only: to our knowledge no DarkLegacyUnits file is copied. Any code copied from DarkLegacyUnits (GPL-3.0) would stay under GPL-3.0.
