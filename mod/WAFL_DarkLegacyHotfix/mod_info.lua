@@ -1,5 +1,5 @@
 name = "[WAFL] DarkLegacy Hotfix"
-uid = "8fc481b4-be0f-wafl-9d13-1d7313035dv2026-12-1"
+uid = "8fc481b4-be0f-wafl-9d13-1d7313035dv2026-12-2"
 version = 2026.12
 copyright = ""
 description = "Correctifs temporaires pour Dark Legacy, en attendant les corrections officielles. Boutons : icone Recovery de LegacyACU retiree des autres unites. Constructions qui s'arretent seules : relance automatique (constructions seulement, pas les recuperations) et diagnostic dans le log. Anti-missiles (SMD/ADM) : vitesse de construction d'origine restauree."
@@ -29,8 +29,6 @@ do
     local function Before(prefix, maxv) for v = 1, maxv do nb = nb + 1; before[nb] = prefix .. "v" .. v end end
     After("6f2b7c31-9d4e-5a8f-b3c2-7e1d0f9a4", 300) -- DarkLegacyAI
     After("a5fc2685-f77a-wafl-47ef-a3540d9c", 300) -- Lobby Limits Patch
-    After("1b651941-43a8-wafl-ba28-8fd05fa86", 300) -- Evolving Unit Cap
-    After("b5f55c03-b3d0-wafl-a98d-b93d386d4", 300) -- EvolvingCap DLAI Compat
     After("5b7d42a6-5719-wafl-40f7-9ec1e5de", 300) -- Supply Network
     After("df5e623b-21be-wafl-4795-8a343f79", 300) -- SupplyNetwork DLAI Compat
     After("ea3632b8-ebab-wafl-42a1-a288ac51", 300) -- Station de recherche

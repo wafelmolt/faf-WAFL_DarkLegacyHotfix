@@ -3,7 +3,7 @@
 # [WAFL] DarkLegacy Hotfix
 
 Temporary fixes for Dark Legacy (DarkSide) until the official fixes land.
-Mod `WAFL_DarkLegacyHotfix`, signed Wafèlmolt. Current version: the `VERSION` file, calver `YYYY.MM.Iterator` (`2026.12.1`, not validated in game). `mod_info.lua` is aligned: uid = fixed prefix + `v2026-12-1`, `version = 2026.12` (the number FAF requires: YYYY.MM; the iterator only lives in the uid and VERSION).
+Mod `WAFL_DarkLegacyHotfix`, signed Wafèlmolt. Current version: the `VERSION` file, calver `YYYY.MM.Iterator` (ex: `2026.12.1`). `mod_info.lua` is aligned: uid = fixed prefix + `v2026-12-1`, `version = 2026.12` (the number FAF requires: YYYY.MM; the iterator only lives in the uid and VERSION).
 History: `CHANGELOG.md`.
 
 ## Contents
@@ -21,7 +21,7 @@ The Hotfix is last in the chain: no other mod names its uid. `wafl_order.py` han
 
 ## Archives
 CI (`.github/workflows/package.yml`) produces `WAFL_DarkLegacyHotfix_<VERSION>-SNAPSHOT.yyyymmdd+SHA` on branches and PRs,
-`WAFL_DarkLegacyHotfix_<VERSION>` on a tag (`2026.12.1`, no `v`).
+`WAFL_DarkLegacyHotfix_<VERSION>` on a tag (ex: `2026.12.1`, no `v`).
 Until a version is validated in game it is not incremented: a new SNAPSHOT of the same number is produced.
 
 ## License
