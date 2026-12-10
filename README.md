@@ -24,3 +24,7 @@ Tant qu'une version n'est pas validée en jeu, on ne l'incrémente pas : nouvell
 
 ## License
 MIT, see `LICENSE`. Copyright (c) 2026 Wafèlmolt. This repository ships hooks only: to our knowledge no DarkLegacyUnits file is copied. Any code copied from DarkLegacyUnits (GPL-3.0) would stay under GPL-3.0.
+
+## Credits
+- **Dark Legacy** and **Research Mode**: by lllDarkSidelll (DarkSide), original author; used with their permission, with attribution.
+- **DarkLegacyUnits (DLU)**: DarkSide's compilation of third-party unit packs (GPL-3.0).
