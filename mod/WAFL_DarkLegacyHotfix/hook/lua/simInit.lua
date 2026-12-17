@@ -18,6 +18,66 @@
 -- passe dans la simulation, a l'identique chez tous les joueurs. Nombre de
 -- lignes de log plafonne.
 --------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-- WaitTicks / WaitSeconds : arguments invalides (M28 / DarkLegacyAI)
+--
+-- Le moteur ecrit "Invalid args to yield(); expected tick count" (avertissement
+-- + trace vide) quand une attente recoit un argument qui n'est pas un nombre
+-- >= 1 tick. Les IA M28 en emettent ~1/s chacune (20 000+ lignes par partie) ;
+-- chaque caractere logue garde de la memoire cote moteur. Les enveloppes
+-- ramenent l'argument a une valeur valide (nil / non numerique / < 1 tick -> 1
+-- tick, fraction -> arrondi) et loguent UNE fois par site d'appel
+-- (source:ligne, nature de la valeur) pour nommer la cause dans le log.
+-- Meme resultat chez tous les joueurs (simulation). Plafond de lignes.
+--------------------------------------------------------------------------------
+do
+    local PREFIX = '[WAFL Hotfix] '
+    local MAX_SITES = 40
+    local sites, nSites = {}, 0
+    local nFixed = 0
+
+    local function Site(kind, v)
+        nFixed = nFixed + 1
+        if nSites >= MAX_SITES then return end
+        local where = '?'
+        pcall(function()
+            local i = debug.getinfo(5, 'Sl')
+            if i then where = tostring(i.short_src) .. ':' .. tostring(i.currentline) end
+        end)
+        local key = kind .. where
+        if sites[key] then return end
+        sites[key] = true
+        nSites = nSites + 1
+        LOG(PREFIX .. 'attente invalide corrigee : ' .. kind .. ' valeur=' .. tostring(v)
+            .. ' appel=' .. where .. ' (site ' .. nSites .. '/' .. MAX_SITES .. ')')
+    end
+
+    local origTicks = WaitTicks
+    if origTicks then
+        function WaitTicks(n)
+            if type(n) ~= 'number' or n ~= n or n < 1 then
+                Site('WaitTicks', n)
+                n = 1
+            elseif n ~= math.floor(n) then
+                Site('WaitTicks(fraction)', n)
+                n = math.floor(n + 0.5)
+            end
+            return origTicks(n)
+        end
+    end
+
+    local origSeconds = WaitSeconds
+    if origSeconds then
+        function WaitSeconds(s)
+            if type(s) ~= 'number' or s ~= s or s < 0 then
+                Site('WaitSeconds', s)
+                s = 0
+            end
+            return origSeconds(s)
+        end
+    end
+end
+
 do
     local PREFIX = '[WAFL Hotfix] '
     local PERIOD = 50       -- ticks (5 s)

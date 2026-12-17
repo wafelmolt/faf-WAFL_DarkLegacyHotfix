@@ -10,6 +10,13 @@ Temporary fixes for Dark Legacy until DarkSide's own fixes. Folder `WAFL_DarkLeg
 
 ## [Unreleased]
 
+## [2026.12.3]
+
+Not tested in game.
+
+### Fixed
+- Invalid waits from M28 (DarkLegacyAI): the engine logged `Invalid args to yield(); expected tick count` about once per second per M28 AI (20 000+ warnings per game; every logged character keeps engine memory). `WaitTicks` and `WaitSeconds` are wrapped in the sim hook: nil, non-numeric or sub-tick values become 1 tick, fractions are rounded. Each distinct call site is logged once (`[WAFL Hotfix] attente invalide corrigee : ... appel=file:line`, max 40) to name the culprit.
+
 ## [2026.12.2] - 2026-12-10
 
 Same mod code as 2026.12.1; not tested in game.
