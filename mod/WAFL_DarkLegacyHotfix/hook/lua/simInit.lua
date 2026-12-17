@@ -36,20 +36,38 @@ do
     local sites, nSites = {}, 0
     local nFixed = 0
 
+    -- 3 niveaux d'appelants (niveau 5 = appelant de l'enveloppe, 6-7 = ses
+    -- appelants), car la trace du moteur est vide
+    local function Where()
+        local out = ''
+        for lvl = 5, 7 do
+            local ok, i = pcall(debug.getinfo, lvl, 'Sl')
+            if ok and i then
+                out = out .. (lvl > 5 and ' < ' or '') .. tostring(i.short_src) .. ':' .. tostring(i.currentline)
+            end
+        end
+        if out == '' then out = '?' end
+        return out
+    end
+
+    -- compte par site ; une ligne a la 1re fois puis a 10, 100, 1000, 10000
     local function Site(kind, v)
         nFixed = nFixed + 1
-        if nSites >= MAX_SITES then return end
-        local where = '?'
-        pcall(function()
-            local i = debug.getinfo(5, 'Sl')
-            if i then where = tostring(i.short_src) .. ':' .. tostring(i.currentline) end
-        end)
+        local where = Where()
         local key = kind .. where
-        if sites[key] then return end
-        sites[key] = true
-        nSites = nSites + 1
-        LOG(PREFIX .. 'attente invalide corrigee : ' .. kind .. ' valeur=' .. tostring(v)
-            .. ' appel=' .. where .. ' (site ' .. nSites .. '/' .. MAX_SITES .. ')')
+        local st = sites[key]
+        if not st then
+            if nSites >= MAX_SITES then return end
+            nSites = nSites + 1
+            st = { n = 0, next = 1 }
+            sites[key] = st
+        end
+        st.n = st.n + 1
+        if st.n >= st.next then
+            st.next = st.next * 10
+            LOG(PREFIX .. 'attente invalide corrigee : ' .. kind .. ' valeur=' .. tostring(v)
+                .. ' appel=' .. where .. ' x' .. st.n .. ' (total ' .. nFixed .. ')')
+        end
     end
 
     local origTicks = WaitTicks
@@ -75,6 +93,21 @@ do
             end
             return origSeconds(s)
         end
+    end
+
+    -- observation seule (aucune correction) : yield direct avec argument
+    -- qui n'est pas un nombre entier >= 1 ; localise les appels qui
+    -- contournent WaitTicks/WaitSeconds
+    local origYield = coroutine and coroutine.yield
+    if origYield then
+        pcall(function()
+            coroutine.yield = function(n, ...)
+                if type(n) ~= 'number' or n ~= n or n < 1 or n ~= math.floor(n) then
+                    Site('yield', n)
+                end
+                return origYield(n, unpack(arg))
+            end
+        end)
     end
 end
 
