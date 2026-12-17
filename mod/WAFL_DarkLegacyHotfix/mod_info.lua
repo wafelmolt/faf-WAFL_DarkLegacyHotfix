@@ -1,5 +1,5 @@
 name = "[WAFL] DarkLegacy Hotfix"
-uid = "8fc481b4-be0f-wafl-9d13-1d7313035dv2026-12-2"
+uid = "8fc481b4-be0f-wafl-9d13-1d7313035dv2026-12-3"
 version = 2026.12
 copyright = ""
 description = "Correctifs temporaires pour Dark Legacy, en attendant les corrections officielles. Boutons : icone Recovery de LegacyACU retiree des autres unites. Constructions qui s'arretent seules : relance automatique (constructions seulement, pas les recuperations) et diagnostic dans le log. Anti-missiles (SMD/ADM) : vitesse de construction d'origine restauree."
