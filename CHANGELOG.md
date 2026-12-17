@@ -15,6 +15,7 @@ Temporary fixes for Dark Legacy until DarkSide's own fixes. Folder `WAFL_DarkLeg
 Not tested in game.
 
 ### Fixed
+- Diagnostic extension (same version, new snapshot): `coroutine.yield` is observed (no correction) and every invalid-wait site is counted and logged with 3 caller levels (`a:l < b:l < c:l`) at the 1st, 10th, 100th... call, because the engine traceback is empty and the first snapshot caught only ~17 % of the invalid yields (game 28282606: 11 sites, 17 420 warnings left).
 - Invalid waits from M28 (DarkLegacyAI): the engine logged `Invalid args to yield(); expected tick count` about once per second per M28 AI (20 000+ warnings per game; every logged character keeps engine memory). `WaitTicks` and `WaitSeconds` are wrapped in the sim hook: nil, non-numeric or sub-tick values become 1 tick, fractions are rounded. Each distinct call site is logged once (`[WAFL Hotfix] attente invalide corrigee : ... appel=file:line`, max 40) to name the culprit.
 
 ## [2026.12.2] - 2026-12-10

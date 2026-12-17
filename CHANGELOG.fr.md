@@ -15,6 +15,7 @@ Correctifs temporaires pour Dark Legacy en attendant ceux de DarkSide. Dossier `
 Non testé en jeu.
 
 ### Corrigé
+- Extension de diagnostic (même version, nouveau snapshot) : `coroutine.yield` est observé (sans correction) et chaque site d'attente invalide est compté et logué avec 3 niveaux d'appelants (`a:l < b:l < c:l`) au 1er, 10e, 100e… appel, car la trace du moteur est vide et le premier snapshot n'a capté qu'environ 17 % des yield invalides (partie 28282606 : 11 sites, 17 420 avertissements restants).
 - Attentes invalides des IA M28 (DarkLegacyAI) : le moteur logue `Invalid args to yield(); expected tick count` environ une fois par seconde et par IA M28 (plus de 20 000 avertissements par partie ; chaque caractère logué garde de la mémoire moteur). `WaitTicks` et `WaitSeconds` sont enveloppées dans le hook sim : nil, non numérique ou moins d'un tick devient 1 tick, une fraction est arrondie. Chaque site d'appel distinct est logué une fois (`[WAFL Hotfix] attente invalide corrigee : ... appel=fichier:ligne`, max 40) pour nommer le responsable.
 
 ## [2026.12.2] - 2026-12-10
